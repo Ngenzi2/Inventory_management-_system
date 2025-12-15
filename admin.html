@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Inventory System</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <style>
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      border-bottom-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav-container">
+      <div class="logo">Admin<span style="color:var(--primary)">Portal</span></div>
+      <div class="user-actions">
+        <button class="btn btn-secondary sm" onclick="ThemeManager.toggle()">
+          <ion-icon name="moon-outline"></ion-icon> Theme
+        </button>
+        <button class="btn btn-danger sm" onclick="StorageManager.logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top: 30px;">
+
+    <div class="tabs">
+      <div class="tab-btn active" onclick="AdminManager.switchTab('users')">User Management</div>
+      <div class="tab-btn" onclick="AdminManager.switchTab('inventory')">Global Inventory</div>
+    </div>
+
+    <!-- USERS SECTION -->
+    <section id="tab-users" class="admin-section active">
+      <div class="dashboard-grid">
+        <aside class="sidebar">
+          <div class="card-glass" style="padding: 20px;">
+            <h3>Add New User</h3>
+            <form id="adminAddUserForm" style="margin-top: 15px;">
+              <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="adminUserUsername" required>
+              </div>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="adminUserNames" required>
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="adminUserPhone" required>
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="text" id="adminUserPassword" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Create User</button>
+            </form>
+          </div>
+        </aside>
+        <main>
+          <h2>Registered Users</h2>
+          <div id="usersList" style="margin-top: 20px;">
+            <!-- Users Render Here -->
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- INVENTORY SECTION -->
+    <section id="tab-inventory" class="admin-section">
+      <div class="controls-bar">
+        <div class="search-box">
+          <input type="text" id="adminSearchInput" placeholder="Search item or user...">
+        </div>
+        <select id="adminFilterStatus">
+          <option value="All">All Status</option>
+          <option value="Available">Available</option>
+          <option value="Out of Stock">Out of Stock</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+      <div id="adminInventoryList" class="inventory-list" style="margin-top: 20px;">
+        <!-- Global Items Render Here -->
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

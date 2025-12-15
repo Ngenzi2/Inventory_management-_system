@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Inventory System</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Ionicons for Icons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo">Inventory<span style="color:var(--primary)">Box</span></div>
+      <div class="user-actions">
+        <button class="btn btn-secondary sm" onclick="ThemeManager.toggle()">
+          <ion-icon name="moon-outline"></ion-icon> Theme
+        </button>
+        <div id="userDisplay" style="font-weight: 500;">User</div>
+        <button class="btn btn-danger sm" onclick="StorageManager.logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="container">
+    <div class="dashboard-grid">
+
+      <!-- SIDEBAR STATS -->
+      <aside class="sidebar">
+        <div class="stats-card">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Items</div>
+        </div>
+        <div class="stats-card">
+          <div class="stat-value" style="color: var(--success);" id="statValue">$0</div>
+          <div class="stat-label">Total Value</div>
+        </div>
+
+        <div class="card-glass" style="padding: 20px;">
+          <h3>Add Item</h3>
+          <form id="addItemForm" style="margin-top: 15px;">
+            <input type="hidden" id="itemId">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="itemName" required>
+            </div>
+            <div class="form-group">
+              <label>Quantity</label>
+              <input type="number" id="itemQty" min="1" required>
+            </div>
+            <div class="form-group">
+              <label>Price</label>
+              <input type="number" id="itemPrice" min="0.01" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="itemStatus" required>
+                <option value="Available">Available</option>
+                <option value="Out of Stock">Out of Stock</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <ion-icon name="add-circle-outline"></ion-icon> Save Item
+            </button>
+            <button type="button" id="cancelEdit" class="btn btn-secondary hidden"
+              style="width: 100%; margin-top: 10px;">Cancel Edit</button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- MAIN LIST -->
+      <main class="content-area">
+        <div class="controls-bar">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search items...">
+          </div>
+          <select id="filterStatus" style="width: auto;">
+            <option value="All">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Out of Stock">Out of Stock</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+
+        <div id="inventoryList" class="inventory-list">
+          <!-- Items will be injected here -->
+          <div style="text-align: center; color: var(--text-muted); padding: 40px;">
+            No items found. Start adding some!
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
